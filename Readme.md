@@ -1,0 +1,1 @@
+A simulation of UCB and TS on a shortest path interdiction problem.
