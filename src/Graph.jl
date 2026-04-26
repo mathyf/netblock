@@ -111,7 +111,7 @@ function sample_edge_weight(e::Edge)
     elseif e.dist_type == EDGE_BERNOULLI
         return rand() < e.p1 ? 1.0 : 0.0
     elseif e.dist_type == EDGE_EXPONENTIAL
-        return randexp() / e.p1
+        return randexp() * e.p1
     else
         error("Unknown dist_type $(e.dist_type).")
     end

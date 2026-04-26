@@ -10,7 +10,7 @@ using Statistics
 
 K = 20
 #cases = ["baseline", "arm5", "ERgraph", "arm20", "exponential", "SFgraph"]
-cases = ["exponential"]
+cases = ["ERgraph"]
 for case_name in cases
     println("Running case: ", case_name)
     g = Vector{MultiGraph}(undef, K)
