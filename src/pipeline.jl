@@ -9,8 +9,8 @@ using Plots
 using Statistics
 
 K = 20
-#cases = ["baseline", "arm5", "ERgraph", "arm20", "exponential", "SFgraph"]
-cases = ["ERgraph"]
+#cases = ["baseline", "arm5", "ERgraph", "arm20", "exponential", "SFgraph","arm15", "arm25","uniform"]
+cases = ["arm5"]
 for case_name in cases
     println("Running case: ", case_name)
     g = Vector{MultiGraph}(undef, K)
@@ -28,8 +28,8 @@ for case_name in cases
     end
 
     UCB_agent = UCBLearner(length(actionset[1]), 0.14)
-    TS_agent = TSLearner(length(actionset[1]), 0.20)
-    T = 50000
+    TS_agent = TSLearner(length(actionset[1]), -0.50)
+    T = 10000
     N = 100
     ucb_cumsum = Vector{Vector{Float64}}()
     ts_cumsum  = Vector{Vector{Float64}}()
@@ -111,5 +111,5 @@ for case_name in cases
         legend = :topleft
     )
 
-    savefig(p, "./plot/" * case_name * "_result.pdf")
+    savefig(p, "./plot/" * case_name * "_result_new.pdf")
 end

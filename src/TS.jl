@@ -10,6 +10,7 @@ mutable struct TSLearner
     prior::String              # actually here it's posterior
     regret_history::Vector{Float64}  # history of regrets
     c::Float64                # exploration coefficient
+    sqr_sum::Vector{Float64}     # sum of squared rewards for each arm (for variance estimation)
 end
 
 # constructor
@@ -20,7 +21,8 @@ function TSLearner(K::Int, c::Float64)
         zeros(Float64, K),
         "normal",
         Float64[],
-        c
+        c,
+        zeros(Float64, K)
     )
 end
 
@@ -36,6 +38,17 @@ function select_arm(agent::TSLearner)
     sampled_values = zeros(Float64, agent.K)
     for a in 1:agent.K
         if agent.prior == "normal"
+            if agent.counts[a] < max(2, 3 - floor(2*agent.c))  # force pulls for proper prior
+                return a
+                #normal = rand(Normal(1000000000, 1))  # sample from prior
+            else
+                student_t = rand(TDist(agent.counts[a] + 2*agent.c - 1))
+                sqr_var = agent.sqr_sum[a] - agent.counts[a] * agent.values[a]^2
+                sqr_var = max(sqr_var, 1e-6)  # prevent division by zero
+                normal = agent.values[a] + student_t * sqrt(sqr_var / (agent.counts[a]*(agent.counts[a] + 2*agent.c - 1)))
+            end
+        end
+        if agent.prior == "normal1"
             if agent.counts[a] == 0
                 return a
                 #normal = rand(Normal(1000000000, 1))  # sample from prior
@@ -78,6 +91,7 @@ function update!(agent::TSLearner, arm::Int, reward::Float64, optimal_reward::Fl
     # incremental mean update
     old = agent.values[arm]
     agent.values[arm] += (reward - old) / n
+    agent.sqr_sum[arm] += reward^2
     push!(agent.regret_history, optimal_reward - reward)
 end
 
@@ -87,6 +101,7 @@ function reset!(agent::TSLearner)
     agent.counts .= 0
     agent.values .= 0.0
     agent.regret_history = Float64[]
+    agent.sqr_sum .= 0.0
     #agent.t = 0
 end
 
