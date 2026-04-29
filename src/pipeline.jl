@@ -9,8 +9,8 @@ using Plots
 using Statistics
 
 K = 20
-#cases = ["baseline", "arm5", "ERgraph", "arm20", "exponential", "SFgraph","arm15", "arm25","uniform"]
-cases = ["arm5"]
+#cases = ["baseline", "arm5", "ERgraph", "arm20", "exponential", "SFgraph","arm15", "arm25","uniform","arm30"]
+cases = ["arm2"]
 for case_name in cases
     println("Running case: ", case_name)
     g = Vector{MultiGraph}(undef, K)

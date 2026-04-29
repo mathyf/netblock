@@ -2,7 +2,7 @@ include("./Graph.jl")
 using .Graph
 using Random
 
-Random.seed!(432109)
+Random.seed!(432109876)
 
 for i in 1:20
     g, s, t = Graph.generate_layered_graph_fixed_degree(3, 6, 5, weight_type=:bernoulli, random=true, p1=1.0)
@@ -12,10 +12,10 @@ for i in 1:20
 
     budget = 10.0
     cost_vector = generate_cost_vector(g, budget)
-    actionset = strong_action_set(g, s, t, 100, cost_vector, budget, 25)
+    actionset = strong_action_set(g, s, t, 100, cost_vector, budget, 2)
 
     #path = "./test/"
-    path = "./data/arm25/"
+    path = "./data/arm2/"
 
     save_graph(g, s, t, path * "graph$(i).txt")
     save_actions(actionset, path * "actionset$(i).txt")
