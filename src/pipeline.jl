@@ -10,7 +10,7 @@ using Statistics
 
 K = 20
 #cases = ["baseline", "arm5", "ERgraph", "arm20", "exponential", "SFgraph","arm15", "arm25","uniform","arm30"]
-cases = ["arm2"]
+cases = ["baseline"]
 for case_name in cases
     println("Running case: ", case_name)
     g = Vector{MultiGraph}(undef, K)
@@ -29,7 +29,7 @@ for case_name in cases
 
     UCB_agent = UCBLearner(length(actionset[1]), 0.14)
     TS_agent = TSLearner(length(actionset[1]), -0.50)
-    T = 10000
+    T = 100000
     N = 100
     ucb_cumsum = Vector{Vector{Float64}}()
     ts_cumsum  = Vector{Vector{Float64}}()
@@ -111,5 +111,5 @@ for case_name in cases
         legend = :topleft
     )
 
-    savefig(p, "./plot/" * case_name * "_result_new.pdf")
+    savefig(p, "./test/" * case_name * "_long_new.pdf")
 end
